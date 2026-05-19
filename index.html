@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="520 surprise page for a very special person."
+    />
+    <title>520 | 给最爱的你</title>
+    <link rel="preload" as="image" href="assets/520-cute-flower-hero.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="sparkles" aria-hidden="true"></canvas>
+    <div class="falling-layer" id="fallingLayer" aria-hidden="true"></div>
+    <audio
+      id="bgMusic"
+      src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/Music_for_Video/Monplaisir/Relaxing_Ukulele/Monplaisir_-_02_-_Sincere_Love.mp3"
+      preload="auto"
+      autoplay
+      loop
+      playsinline
+    ></audio>
+
+    <section class="entry-screen" id="entryScreen" aria-label="填写祝福人的名字">
+      <div class="entry-card">
+        <p class="entry-kicker">520 Surprise</p>
+        <h1>这份祝福，想先写上你的名字</h1>
+        <form class="entry-form" id="entryForm">
+          <label for="blessingName">你想祝福的人叫什么？</label>
+          <input
+            id="blessingName"
+            name="blessingName"
+            type="text"
+            maxlength="12"
+            autocomplete="name"
+            placeholder="输入她/他的名字"
+            required
+          />
+          <button type="submit">进入专属520</button>
+        </form>
+      </div>
+    </section>
+
+    <main id="mainContent" class="site-content" aria-hidden="true">
+      <section class="hero" aria-label="520 surprise">
+        <div class="hero__image" aria-hidden="true"></div>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <nav class="topbar" aria-label="520">
+          <span class="mark">520</span>
+          <div class="topbar__actions">
+            <button class="music-button" type="button" id="musicToggle" aria-label="播放背景音乐" title="播放背景音乐">
+              ♪
+            </button>
+            <span class="date">May 20</span>
+          </div>
+        </nav>
+
+        <div class="hero__content">
+          <p class="kicker">给 <span data-name>我最喜欢的人</span></p>
+          <h1>今天的浪漫，全部偏向你</h1>
+          <p class="lead">
+            从第一眼心动，到每一次想见你，喜欢都在悄悄变成更确定的答案。
+          </p>
+          <div class="hero__actions">
+            <button class="gift-button" type="button" id="openGift">
+              <span class="gift-button__box" aria-hidden="true"></span>
+              <span>打开520惊喜</span>
+            </button>
+            <a class="ghost-link" href="#letter">收下这封信</a>
+          </div>
+        </div>
+
+        <div class="wish-ribbon" aria-label="love quick actions">
+          <button type="button" data-ribbon="喜欢你">喜欢你</button>
+          <button type="button" data-ribbon="想见你">想见你</button>
+          <button type="button" data-ribbon="偏爱你">偏爱你</button>
+          <button type="button" data-ribbon="陪着你">陪着你</button>
+        </div>
+      </section>
+
+      <section class="letter-section" id="letter">
+        <div class="letter">
+          <p class="letter__eyebrow">To <span data-name>my love</span></p>
+          <h2>有些话，要在520认真说一次</h2>
+          <p id="typedLine" class="typed-line" aria-live="polite"></p>
+          <p>
+            遇见你之后，很多普通的日子都有了光。路边的晚风、手机里弹出的消息、
+            一起吃过的饭、偶尔的小脾气，都会被我悄悄收藏起来。
+          </p>
+          <p>
+            我喜欢你认真时的样子，也喜欢你放松时的可爱。想把以后许多具体的小事都
+            和你一起完成：一起散步、一起看日落、一起把平凡日子过得很甜。
+          </p>
+          <button class="seal-button" type="button" id="sealButton">
+            点亮我们的星河
+          </button>
+        </div>
+      </section>
+
+      <section class="interactive" id="surprises" aria-label="interactive surprises">
+        <div class="section-heading">
+          <p class="kicker">Little Surprises</p>
+          <h2>这里藏了几份可以点开的喜欢</h2>
+          <p>每点开一点，今天的心动值就会多一点；等星星亮起来，隐藏告白也会出现。</p>
+        </div>
+
+        <div class="interaction-grid">
+          <article class="play-panel note-panel">
+            <span class="panel-tag">01</span>
+            <h3>心动抽签</h3>
+            <p id="noteText" class="note-text">点一下，抽一张今天专属的小甜签。</p>
+            <button class="small-action" type="button" id="drawNote">抽一张甜签</button>
+          </article>
+
+          <article class="play-panel star-panel">
+            <span class="panel-tag">02</span>
+            <h3>点亮五颗星</h3>
+            <div class="star-row" aria-label="点亮星星">
+              <button class="star-button is-next" type="button" aria-label="点亮第一颗星" data-star data-star-index="0">★</button>
+              <button class="star-button" type="button" aria-label="点亮第二颗星" data-star data-star-index="1">★</button>
+              <button class="star-button" type="button" aria-label="点亮第三颗星" data-star data-star-index="2">★</button>
+              <button class="star-button" type="button" aria-label="点亮第四颗星" data-star data-star-index="3">★</button>
+              <button class="star-button" type="button" aria-label="点亮第五颗星" data-star data-star-index="4">★</button>
+            </div>
+            <p id="starMessage" class="star-message">从第一颗开始，按顺序点亮五颗星。</p>
+          </article>
+
+          <article class="play-panel checklist-panel">
+            <span class="panel-tag">03</span>
+            <h3>今日甜蜜清单</h3>
+            <label class="check-line">
+              <input type="checkbox" data-check />
+              <span>给你一个认真拥抱</span>
+            </label>
+            <label class="check-line">
+              <input type="checkbox" data-check />
+              <span>陪你吃一顿喜欢的饭</span>
+            </label>
+            <label class="check-line">
+              <input type="checkbox" data-check />
+              <span>睡前说一句很甜的晚安</span>
+            </label>
+          </article>
+        </div>
+
+        <div class="love-meter" aria-label="520 心动值">
+          <div class="love-meter__top">
+            <span>520心动值</span>
+            <strong id="loveScore">20%</strong>
+          </div>
+          <div class="love-meter__track">
+            <span id="loveMeterFill"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="moments" aria-label="love moments">
+        <button class="moment" type="button" data-moment="今日特权">
+          <span class="moment__number">01</span>
+          <h3>今日特权</h3>
+          <p>你负责开心，我负责把每一个小愿望都认真听见。</p>
+        </button>
+        <button class="moment" type="button" data-moment="心动存档">
+          <span class="moment__number">02</span>
+          <h3>心动存档</h3>
+          <p>把想你这件事保存到永久收藏，置顶，不取消。</p>
+        </button>
+        <button class="moment" type="button" data-moment="长期约定">
+          <span class="moment__number">03</span>
+          <h3>长期约定</h3>
+          <p>以后的花、拥抱、晚安和偏爱，都慢慢补给你。</p>
+        </button>
+      </section>
+
+      <section class="timeline" aria-label="love timeline">
+        <div class="section-heading">
+          <p class="kicker">Our Little Timeline</p>
+          <h2>把今天放进以后也会发光的回忆里</h2>
+        </div>
+        <div class="timeline-list">
+          <button class="timeline-item is-open" type="button">
+            <span>早安</span>
+            <strong>今天醒来第一件事，是想把好运都给你。</strong>
+          </button>
+          <button class="timeline-item" type="button">
+            <span>午后</span>
+            <strong>想给你买一束花，也想把路上的风景讲给你听。</strong>
+          </button>
+          <button class="timeline-item" type="button">
+            <span>夜晚</span>
+            <strong>如果今晚有月亮，那我希望它替我温柔地看着你。</strong>
+          </button>
+          <button class="timeline-item" type="button">
+            <span>以后</span>
+            <strong>不止520，每一个普通日子，我都想认真喜欢你。</strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="flower-scene" aria-label="fresh flowers">
+        <div class="flower-scene__copy">
+          <p class="kicker">Flower Language</p>
+          <h2>这一束花，每一朵都有想对你说的话</h2>
+          <p>
+            不只是一束好看的花，也是一封不用拆开的情书。把热烈、真诚、
+            守护和偏爱都放进去，送给今天最值得被温柔对待的你。
+          </p>
+        </div>
+        <div class="flower-language">
+          <button class="flower-card rose-card" type="button" data-flower="红玫瑰：热烈又坚定的喜欢">
+            <svg class="flower-visual" viewBox="0 0 96 96" aria-hidden="true">
+              <path class="stem-line" d="M49 46 C45 60 43 74 41 90" />
+              <path class="leaf-shape" d="M44 65 C24 58 24 43 43 51" />
+              <path class="leaf-shape" d="M48 72 C66 60 70 46 51 55" />
+              <path class="rose-petal petal-a" d="M48 13 C63 14 75 27 72 42 C68 58 50 66 36 56 C22 46 22 25 37 17 C40 15 44 14 48 13Z" />
+              <path class="rose-petal petal-b" d="M48 22 C58 21 65 29 63 39 C61 49 49 55 40 48 C31 41 33 28 43 24 C45 23 47 22 48 22Z" />
+              <path class="rose-petal petal-c" d="M49 31 C55 32 58 38 55 43 C52 49 43 48 41 42 C39 36 43 31 49 31Z" />
+            </svg>
+            <strong>红玫瑰</strong>
+            <em>热烈爱意</em>
+          </button>
+          <button class="flower-card tulip-card" type="button" data-flower="粉郁金香：认真而真诚的告白">
+            <svg class="flower-visual" viewBox="0 0 96 96" aria-hidden="true">
+              <path class="stem-line" d="M48 44 C50 61 50 75 48 90" />
+              <path class="leaf-shape" d="M47 70 C25 66 24 49 46 57" />
+              <path class="leaf-shape" d="M50 76 C69 66 70 51 51 59" />
+              <path class="tulip-petal petal-a" d="M29 18 C41 24 43 32 48 43 C53 32 55 24 67 18 C70 41 61 58 48 61 C35 58 26 41 29 18Z" />
+              <path class="tulip-petal petal-b" d="M39 17 C45 25 47 34 48 43 C50 34 52 25 58 17 C63 39 57 52 48 56 C39 52 33 39 39 17Z" />
+            </svg>
+            <strong>粉郁金香</strong>
+            <em>真诚告白</em>
+          </button>
+          <button class="flower-card breath-card" type="button" data-flower="满天星：细小却长久的守护">
+            <svg class="flower-visual" viewBox="0 0 96 96" aria-hidden="true">
+              <path class="stem-line thin" d="M48 88 C49 69 45 55 36 43" />
+              <path class="stem-line thin" d="M48 88 C51 66 57 51 69 36" />
+              <path class="stem-line thin" d="M48 88 C47 67 50 49 51 28" />
+              <g class="baby-breath">
+                <circle cx="35" cy="38" r="8" />
+                <circle cx="51" cy="24" r="7" />
+                <circle cx="70" cy="32" r="8" />
+                <circle cx="62" cy="50" r="6" />
+                <circle cx="28" cy="56" r="6" />
+              </g>
+            </svg>
+            <strong>满天星</strong>
+            <em>长久守护</em>
+          </button>
+          <button class="flower-card sunflower-card" type="button" data-flower="向日葵：明亮、温暖、只偏向你">
+            <svg class="flower-visual" viewBox="0 0 96 96" aria-hidden="true">
+              <path class="stem-line" d="M48 49 C50 63 50 78 48 90" />
+              <path class="leaf-shape" d="M46 70 C27 65 26 50 45 57" />
+              <path class="leaf-shape" d="M50 76 C70 67 70 52 51 60" />
+              <g class="sun-petals">
+                <path d="M48 8 L56 27 L48 35 L40 27Z" />
+                <path d="M74 18 L65 37 L54 36 L56 25Z" />
+                <path d="M88 47 L68 54 L60 47 L68 40Z" />
+                <path d="M74 76 L56 67 L55 57 L66 59Z" />
+                <path d="M48 88 L40 69 L48 61 L56 69Z" />
+                <path d="M22 76 L31 57 L42 60 L40 71Z" />
+                <path d="M8 47 L28 40 L36 47 L28 54Z" />
+                <path d="M22 18 L40 27 L41 37 L30 35Z" />
+              </g>
+              <circle class="sun-center" cx="48" cy="48" r="17" />
+            </svg>
+            <strong>向日葵</strong>
+            <em>温暖偏爱</em>
+          </button>
+          <p id="flowerMeaning" class="flower-meaning">点一朵花，看看它替我说什么。</p>
+        </div>
+      </section>
+
+      <section class="promise">
+        <div class="promise__text">
+          <p class="kicker">Love Coupons</p>
+          <h2>三张只给你的心愿券</h2>
+        </div>
+        <div class="coupons">
+          <button class="coupon" type="button">
+            <span>约会券</span>
+            <strong>任选一天，我来安排</strong>
+          </button>
+          <button class="coupon" type="button">
+            <span>抱抱券</span>
+            <strong>不限时间，立即生效</strong>
+          </button>
+          <button class="coupon" type="button">
+            <span>哄你券</span>
+            <strong>无条件耐心版</strong>
+          </button>
+        </div>
+      </section>
+
+      <footer class="blessing">
+        <span>来自mml的祝福</span>
+        <small>
+          Music: Sincere Love by Monplaisir, CC0
+        </small>
+      </footer>
+    </main>
+
+    <div class="surprise" id="surprise" aria-hidden="true">
+      <div class="surprise__panel" role="dialog" aria-modal="true" aria-label="520 message">
+        <button class="close-button" type="button" id="closeSurprise" aria-label="关闭">
+          ×
+        </button>
+        <p>520快乐</p>
+        <h2><span data-name>亲爱的</span>，我真的好喜欢你</h2>
+        <strong>愿你今天被花、拥抱和我全部的偏爱包围。</strong>
+      </div>
+    </div>
+
+    <section class="galaxy-page" id="galaxyPage" aria-hidden="true">
+      <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
+      <canvas id="meteorCanvas" aria-hidden="true"></canvas>
+      <button class="galaxy-close" type="button" id="closeGalaxy" aria-label="关闭星河">
+        ×
+      </button>
+      <div class="galaxy-content" role="dialog" aria-modal="true" aria-label="我们的星河">
+        <p class="galaxy-kicker">Our Galaxy</p>
+        <h2>这一整片星河，都想替我奔向你</h2>
+        <p>
+          你点亮的不是一个按钮，是我心里一整片温柔。以后无论哪一天抬头，
+          我都希望你记得：有人认真把你放在心上。
+        </p>
+        <div class="constellation" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <button class="meteor-button" type="button" id="meteorButton">
+          再放一场盛大流星雨
+        </button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
